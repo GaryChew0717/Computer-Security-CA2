@@ -54,7 +54,7 @@ public class Main {
             //     System.out.println();
             //     System.out.println("File not found. Please check the file name and try again.");
             //     System.out.println();
-            // } catch (IOException e) {
+            } catch (IOException e) {
                 //Handle file reading/writing errors
                 System.out.println();
                 System.out.println("File cannot be read or written. Please check the file and try again.");
@@ -80,7 +80,7 @@ public class Main {
         String fileName = "";
         while(true)
         {
-            System.out.println("Enter the name of the file to encrypt:");
+            promptForFileName("encrypt");
             fileName = MenuUtil.keyboard.nextLine().trim();
             if (fileName.isEmpty()) {
                 System.out.println("File name cannot be empty. Please try again.");
@@ -114,7 +114,7 @@ public class Main {
         String fileName = "";
         while(true)
         {
-            System.out.println("Enter the name of the file to decrypt:");
+            promptForFileName("decrypt");
             fileName = MenuUtil.keyboard.nextLine().trim();
             if (fileName.isEmpty()) {
                 System.out.println("File name cannot be empty. Please try again.");
@@ -146,5 +146,9 @@ public class Main {
                 break;
             }
         }
+    }
+
+    public static void promptForFileName(String action) {
+        System.out.printf("Enter the name of the file to %s:\n", action);
     }
 }
