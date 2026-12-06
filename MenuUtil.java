@@ -9,11 +9,16 @@ public class MenuUtil {
     //Reusable menu display method
     public static void displayMenu(String[] menuOptions, String menuTitle) 
     {
+        System.out.println();
+        MenuUtil.dashLine();
         System.out.println(menuTitle);
+        MenuUtil.dashLine();
         System.out.println("Please choose from one of the following menu options: ");
         for (String option: menuOptions){
             System.out.println(option);
         }
+        MenuUtil.dashLine();
+        System.out.println();
     }
 
     //method to get user choice from a menu
@@ -25,5 +30,9 @@ public class MenuUtil {
             choice = Integer.parseInt(keyboard.nextLine().trim());
         }
         return choice;
+    }
+
+    public static void dashLine() {
+        System.out.println("----------------------------------------------------------------");
     }
 }

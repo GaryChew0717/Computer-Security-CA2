@@ -81,13 +81,17 @@ public class Main {
         while(true)
         {
             promptForFileName("encrypt");
+            MenuUtil.dashLine();
+            System.out.println();
             fileName = MenuUtil.keyboard.nextLine().trim();
             if (fileName.isEmpty()) {
+                System.out.println();
                 System.out.println("File name cannot be empty. Please try again.");
                 System.out.println();
                 continue;
             } 
             else if(!Files.exists(Path.of(fileName))) {
+                System.out.println();
                 System.out.println("File not found. Please check the file name and try again.");
                 System.out.println();
                 continue;
@@ -100,10 +104,11 @@ public class Main {
                 String keyString = AESUtil.getKeyString(secretKey);
                 
                 FileUtil.writeText(encryptedFileName, encryptedContent);
-                System.out.println();
+                MenuUtil.dashLine();
                 System.out.println("File encrypted successfully. Encrypted file: " + encryptedFileName);
                 System.out.println("Encryption key: " + keyString);
                 System.out.println();
+                MenuUtil.dashLine();
                 break;
             }
         }
@@ -115,13 +120,18 @@ public class Main {
         while(true)
         {
             promptForFileName("decrypt");
+
+            MenuUtil.dashLine();
+            System.out.println();
             fileName = MenuUtil.keyboard.nextLine().trim();
             if (fileName.isEmpty()) {
+                System.out.println();
                 System.out.println("File name cannot be empty. Please try again.");
                 System.out.println();
                 continue;
             } 
             else if(!Files.exists(Path.of(fileName))) {
+                System.out.println();
                 System.out.println("File not found. Please check the file name and try again.");
                 System.out.println();
                 continue;
@@ -132,23 +142,28 @@ public class Main {
                 continue;
             }
             else {
+                System.out.println();
+                MenuUtil.dashLine();
                 String encryptedContent = FileUtil.getText(fileName);
                 System.out.println("Enter the encryption key:");
+                MenuUtil.dashLine();
+                System.out.println();
                 String keyString = MenuUtil.keyboard.nextLine().trim();
+                System.out.println();
                 SecretKey secretKey = AESUtil.getKeyFromString(keyString);
                 String decryptedContent = AESUtil.decrypt(encryptedContent, secretKey);
                 String decryptedFileName = fileName + ".decrypted";
                 
                 FileUtil.writeText(decryptedFileName, decryptedContent);
-                System.out.println();
                 System.out.println("File decrypted successfully. Decrypted file: " + decryptedFileName);
-                System.out.println();
                 break;
             }
         }
     }
 
     public static void promptForFileName(String action) {
+        System.out.println();
+        MenuUtil.dashLine();
         System.out.printf("Enter the name of the file to %s:\n", action);
     }
 }
