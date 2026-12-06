@@ -1,5 +1,6 @@
 package CA;
 
+import java.security.GeneralSecurityException;
 import java.util.Base64;
 
 import javax.crypto.Cipher;
@@ -7,9 +8,9 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
 public class AESUtil {
-    
+
     // generate key for an AES encryption
-    public static SecretKey generateKey() throws Exception {
+    public static SecretKey generateKey() throws GeneralSecurityException {
         //generate key for an AES encryption
         KeyGenerator keyGenerator = KeyGenerator.getInstance("AES");
         keyGenerator.init(256);//key size
@@ -19,8 +20,14 @@ public class AESUtil {
         return secretKey;
     }
 
+    public static String getKeyString(SecretKey secretKey) {
+        // Encode the key to a Base64 string
+        String keyString = Base64.getEncoder().encodeToString(secretKey.getEncoded());
+        return keyString;
+    }
+
     //encryption
-    public static String encrypt(String plainText, SecretKey secretKey) throws Exception {
+    public static String encrypt(String plainText, SecretKey secretKey) throws GeneralSecurityException {
         //AES cipher instance
         Cipher cipher = Cipher.getInstance("AES");
         
@@ -44,7 +51,7 @@ public class AESUtil {
         cipher.init(Cipher.DECRYPT_MODE, secretKey);
 
         //start decryption
-        byte [] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(encryptedString));
+        byte [] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(encryptedString.trim())); //adding trim() to remove any leading/trailing whitespace
 
         // Convert the decrypted bytes back to a string
         String decryptedString = new String(decryptedBytes);

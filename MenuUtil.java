@@ -1,11 +1,5 @@
 package CA;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Scanner;
 
 public class MenuUtil {
@@ -25,49 +19,11 @@ public class MenuUtil {
     //method to get user choice from a menu
     public static int getMenuChoice(int numOptions)
     {
-        int choice = -1;
+        int choice = Integer.parseInt(keyboard.nextLine().trim());
         while (choice < 1 || choice > numOptions) {
             System.out.printf("Please enter a valid option (1-%d)\n", numOptions);
             choice = Integer.parseInt(keyboard.nextLine().trim());
         }
         return choice;
-    }
-
-    // validation methods
-    public static boolean checkString(String inputString)
-    {
-        String stringPattern = "[a-zA-Z]+";
-        if (inputString.matches(stringPattern)){
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean checkBinary(String inputString)
-    {
-        String stringPattern = "[10]+";
-        if (inputString.matches(stringPattern)){
-            return true;
-        }
-        return false;
-    }
-
-    //reading file
-    public static String getText()throws IOException {
-        String txt = Files.readString(Path.of("decryptme.txt"));
-
-        try (BufferedReader br = new BufferedReader(new FileReader(txt))) {
-            String Line;
-            StringBuilder sb = new StringBuilder();
-            while ((Line = br.readLine()) != null) {
-                sb.append(Line).append("\n");
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println();
-        } catch (IOException e) {
-            System.out.println("read error");
-        }
-        String result = txt.toString();
-        return result;
     }
 }
