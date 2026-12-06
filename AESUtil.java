@@ -6,6 +6,7 @@ import java.util.Base64;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 
 public class AESUtil {
 
@@ -18,12 +19,6 @@ public class AESUtil {
         //Secret key
         SecretKey secretKey = keyGenerator.generateKey();
         return secretKey;
-    }
-
-    public static String getKeyString(SecretKey secretKey) {
-        // Encode the key to a Base64 string
-        String keyString = Base64.getEncoder().encodeToString(secretKey.getEncoded());
-        return keyString;
     }
 
     //encryption
@@ -42,8 +37,14 @@ public class AESUtil {
         return encryptedString;
     }
 
+    public static String getKeyString(SecretKey secretKey) {
+        // Encode the key to a Base64 string
+        String keyString = Base64.getEncoder().encodeToString(secretKey.getEncoded());
+        return keyString;
+    }
+
     //decryption
-    public static String decrypt(String encryptedString, SecretKey secretKey) throws Exception {
+    public static String decrypt(String encryptedString, SecretKey secretKey) throws GeneralSecurityException {
         //AES cipher instance
         Cipher cipher = Cipher.getInstance("AES");
 
@@ -56,5 +57,14 @@ public class AESUtil {
         // Convert the decrypted bytes back to a string
         String decryptedString = new String(decryptedBytes);
         return decryptedString;
+    }
+
+    public static SecretKey getKeyFromString(String keyString) {
+        // Decode the Base64 string back to bytes
+        byte[] decodedKey = Base64.getDecoder().decode(keyString);
+
+        // Create a SecretKey from the decoded bytes (byte, offset, length, algorithm)
+        SecretKey secretKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "AES");
+        return secretKey;
     }
 }
